@@ -5,14 +5,18 @@
         "Id": "io.github.calendarium.plasma",
         "Name": "Calendarium",
         "Name[it]": "Calendarium",
-        "Description": "Rich calendar: name days, holidays, folk sayings, moon, sun, zodiac, alternate calendars, weather and Wikipedia (port of the Calendarium Firefox extension)",
-        "Description[it]": "Calendario completo: onomastici, festività, proverbi, luna, sole, zodiaco, calendari alternativi, meteo e Wikipedia (porting dell'estensione Firefox Calendarium)",
+        "Description": "Rich calendar: name days, holidays, folk sayings, moon, sun, zodiac, alternate calendars, weather and Wikipedia (native port of the Calendarium Firefox extension)",
+        "Description[it]": "Calendario completo: onomastici, festività, proverbi, luna, sole, zodiaco, calendari alternativi, meteo e Wikipedia (porting nativo dell'estensione Firefox Calendarium)",
         "Icon": "view-calendar-day",
         "Category": "Date and Time",
-        "Version": "1.9.0-plasma1",
+        "Version": "2.0.0",
         "Authors": [
-            { "Name": "kami911 (original Calendarium)" }
+            {
+                "Name": "kami911 (original Calendarium)"
+            }
         ],
-        "FormFactors": [ "desktop" ]
+        "FormFactors": [
+            "desktop"
+        ]
     }
 }

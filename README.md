@@ -1,76 +1,75 @@
 # Calendarium per KDE Plasma 6
 
-Porting dell'estensione Firefox **Calendarium** (di kami911, nata come desklet
-Cinnamon `calendarium@kami911`) come widget per il desktop di KDE Plasma 6.
+Widget nativo (QML) per il desktop di KDE Plasma 6, porting dell'estensione
+Firefox **Calendarium** di kami911 (nata come desklet Cinnamon
+`calendarium@kami911`).
 
-Mostra tutto ciò che mostra l'estensione: data/ora, giorno dell'anno, settimana,
-festività e periodi liturgici, proverbi del giorno, onomastici, fase lunare,
-alba/tramonto, solstizi, zodiaco occidentale e cinese, calendari alternativi,
-ora in altre città, meteo (Open-Meteo) e Wikipedia "accadde oggi".
+Mostra data e ora, giorno dell'anno, settimana, giorni al Capodanno, festività
+e periodi liturgici, proverbi del giorno, nome tradizionale del mese,
+onomastici, fase/età/sorgere della luna, alba e tramonto, solstizi ed
+equinozi, zodiaco occidentale e cinese, calendari alternativi (giuliano,
+ebraico, islamico, persiano, repubblicano francese), meteo (Open-Meteo) e
+Wikipedia "accadde oggi" / articolo del giorno.
 
 ## Come funziona
 
-Il plasmoide non riscrive Calendarium: carica le pagine originali
-dell'estensione (`view.html`, `options.html`) in un `WebEngineView` (QtWebEngine).
+Niente motore web: il widget è QML puro e pesa pochi MB.
 
-- `package/contents/web-overlay/plasma-shim.js` emula le API WebExtension usate
-  dall'estensione: `storage.local/sync` → `localStorage` di un profilo
-  QtWebEngine persistente, `runtime.getURL`, `i18n.getMessage`
-  (da `_locales/*/messages.json`), `permissions` (sempre concessi),
-  `search` (DuckDuckGo nel browser di sistema) e `fetch()` per i file locali
-  (Chromium non supporta `fetch` su `file://`).
-- `plasma-widget.css` rende trasparente lo sfondo "predefinito del tema" e
-  ancora il contenuto in alto; `plasma-options.css` adatta le opzioni a un
-  widget stretto.
-- `package/contents/ui/main.qml`: il pulsante ⚙ (visibile al passaggio del
-  mouse in alto a destra) mostra le impostazioni dentro il widget,
-  "← Calendario" torna alla vista. I link esterni si aprono nel browser di
-  sistema.
+- `tools/import-xpi.py` estrae dall'`.xpi` dell'estensione i **moduli di
+  calcolo originali** (luna, sole, zodiaco, calendari, festività, onomastici…)
+  e li salva come moduli ES (`.mjs`) in `package/contents/code/gen/`, insieme a
+  dati JSON, traduzioni e tabella dei codici meteo. I moduli non vengono
+  modificati: a quelli che usano `fetch`/`browser` viene solo anteposto un
+  `import` da `code/host.mjs`, che fornisce dati incorporati, traduzioni e XHR.
+- `code/model.mjs` produce le righe del widget (equivalente di `render.js`
+  dell'estensione, senza DOM); `code/online.mjs` gestisce meteo e Wikipedia
+  con cache (1 h / 12 h).
+- `ui/main.qml` mostra le righe; il modello si ricalcola una volta al minuto
+  (con i secondi attivi cambia solo l'orologio).
+- Impostazioni native di Plasma: clic destro → *Configura Calendarium…*.
 
 I file dell'estensione **non sono inclusi nel repository** (codice di terzi,
-licenza non dichiarata): vengono estratti dall'`.xpi` con lo script di import.
+licenza non dichiarata): `code/gen/` va generato con lo script di import.
 
 ## Requisiti
 
 - KDE Plasma 6 (testato su 6.3.6, Debian 13)
-- modulo QML QtWebEngine: `sudo apt install qml6-module-qtwebengine`
-- `unzip`, `zip`, `python3`
+- `python3`, `zip`
 - il file `.xpi` di Calendarium (installato in Firefox o scaricato da AMO)
 
 ## Installazione
 
 ```bash
-# 1. estrae l'estensione in package/contents/web (cerca l'xpi nel profilo Firefox,
-#    oppure: tools/import-xpi.sh /percorso/calendarium.xpi)
-tools/import-xpi.sh
+tools/import-xpi.py                       # cerca l'xpi nel profilo Firefox
+# oppure: tools/import-xpi.py /percorso/calendarium.xpi
 
-# 2. installa (o aggiorna) il plasmoide
-kpackagetool6 -t Plasma/Applet -i package    # prima volta
-kpackagetool6 -t Plasma/Applet -u package    # aggiornamento
+kpackagetool6 -t Plasma/Applet -i package   # prima installazione
+kpackagetool6 -t Plasma/Applet -u package   # aggiornamento
 
-# oppure crea un pacchetto .plasmoid installabile altrove
-tools/build-plasmoid.sh
+tools/build-plasmoid.sh                     # pacchetto .plasmoid in dist/
 ```
 
 Poi: clic destro sul desktop → *Aggiungi oggetti…* → **Calendarium**.
-
-Dopo un aggiornamento del pacchetto plasmashell continua a usare il QML già
-caricato: riavvialo con `systemctl --user restart plasma-plasmashell` (o
-logout/login).
+Dopo un aggiornamento plasmashell continua a usare il QML già caricato:
+`systemctl --user restart plasma-plasmashell` (o logout/login).
 
 ## Primo avvio
 
-Le impostazioni predefinite di Calendarium usano Budapest come posizione:
-apri ⚙ → **Posizione**, attiva la posizione manuale e cerca la tua città.
-Meteo e Wikipedia si attivano dalle rispettive sezioni.
+La posizione predefinita è Budapest (come nell'estensione): in
+*Configura → Posizione e meteo* cerca la tua città o inserisci le coordinate.
+Meteo e Wikipedia sono disattivati per impostazione predefinita.
 
-## Note
+## Sviluppo
 
-- Le impostazioni sono in `~/.local/share/plasmashell/QtWebEngine/calendarium/`
-  (non condivise con Firefox; per copiarle usare Esporta/Importa in
-  ⚙ → Avanzate).
-- Il motore web occupa circa 100–150 MB di RAM.
-- Un'istanza per volta: più widget Calendarium condividerebbero lo stesso
-  profilo dati.
-- Le API Firefox-only (temi di Firefox, scorciatoie, menu della barra degli
-  strumenti) non hanno equivalente e vengono ignorate.
+`tools/preview.qml` stampa a terminale le righe del widget senza Plasma:
+
+```bash
+QT_QPA_PLATFORM=offscreen qml tools/preview.qml    # pacchetto qml-qt6
+```
+
+## Differenze rispetto all'estensione
+
+Non portate perché legate al browser o a `Intl` (assente nel motore JS di QML):
+casella di ricerca, sfondi/immagini, sincronizzazione Firefox, import/export,
+città aggiuntive con fuso orario. Lo sfondo del widget si sceglie con le
+opzioni standard di Plasma.

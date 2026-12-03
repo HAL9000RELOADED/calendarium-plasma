@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="showDate" type="Bool"><default>true</default></entry>
+    <entry name="dateFormat" type="String"><default>%A, %d. %B %Y</default></entry>
+    <entry name="showTime" type="Bool"><default>true</default></entry>
+    <entry name="use12h" type="Bool"><default>false</default></entry>
+    <entry name="showSeconds" type="Bool"><default>false</default></entry>
+    <entry name="showDayOfYear" type="Bool"><default>true</default></entry>
+    <entry name="showWeekNumber" type="Bool"><default>true</default></entry>
+    <entry name="showMonthProgress" type="Bool"><default>true</default></entry>
+    <entry name="showNewYearCountdown" type="Bool"><default>true</default></entry>
+    <entry name="showTraditional" type="Bool"><default>false</default></entry>
+    <entry name="traditionalLang" type="String"><default>auto</default></entry>
+    <entry name="showFolkdays" type="Bool"><default>false</default></entry>
+    <entry name="showHolidays" type="Bool"><default>true</default></entry>
+    <entry name="holidayLookahead" type="Int"><default>10</default></entry>
+    <entry name="showPeriodUpcoming" type="Bool"><default>false</default></entry>
+    <entry name="periodLookahead" type="Int"><default>30</default></entry>
+    <entry name="showMoon" type="Bool"><default>true</default></entry>
+    <entry name="showMoonName" type="Bool"><default>true</default></entry>
+    <entry name="showMoonAge" type="Bool"><default>true</default></entry>
+    <entry name="showMoonrise" type="Bool"><default>false</default></entry>
+    <entry name="showSun" type="Bool"><default>true</default></entry>
+    <entry name="showSolstice" type="Bool"><default>false</default></entry>
+    <entry name="zodiacWestern" type="String"><default>icon-and-text</default></entry>
+    <entry name="zodiacChinese" type="String"><default>icon-and-text</default></entry>
+    <entry name="showNamedays" type="Bool"><default>true</default></entry>
+    <entry name="namedayLookahead" type="Int"><default>4</default></entry>
+    <entry name="namedayTwoColumns" type="Bool"><default>true</default></entry>
+    <entry name="dataLang" type="String"><default>auto</default></entry>
+    <entry name="showJulian" type="Bool"><default>false</default></entry>
+    <entry name="showHebrew" type="Bool"><default>false</default></entry>
+    <entry name="showIslamic" type="Bool"><default>false</default></entry>
+    <entry name="showPersian" type="Bool"><default>false</default></entry>
+    <entry name="showFrenchRepublican" type="Bool"><default>false</default></entry>
+    <entry name="locationName" type="String"><default>Budapest</default></entry>
+    <entry name="latitude" type="Double"><default>47.4979</default></entry>
+    <entry name="longitude" type="Double"><default>19.0402</default></entry>
+    <entry name="showWeather" type="Bool"><default>false</default></entry>
+    <entry name="showWikipedia" type="Bool"><default>false</default></entry>
+    <entry name="wikiLang" type="String"><default>auto</default></entry>
+    <entry name="wikiEvents" type="Bool"><default>true</default></entry>
+    <entry name="wikiBirths" type="Bool"><default>true</default></entry>
+    <entry name="wikiDeaths" type="Bool"><default>true</default></entry>
+    <entry name="wikiFeatured" type="Bool"><default>false</default></entry>
+    <entry name="wikiItems" type="Int"><default>3</default></entry>
+    <entry name="wikiRotateMinutes" type="Int"><default>5</default></entry>
+    <entry name="themeMode" type="String"><default>auto</default></entry>
+    <entry name="fontScale" type="Double"><default>1.0</default></entry>
+  </group>
+</kcfg>
