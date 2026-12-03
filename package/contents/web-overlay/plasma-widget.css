@@ -1,0 +1,30 @@
+/* plasma-widget.css — overrides applied on top of newtab.css when Calendarium
+ * runs as a Plasma desktop widget instead of a browser New Tab page. */
+
+/* "Theme default" background → let the desktop wallpaper show through.
+ * (Other background styles — solid, gradient, image — keep working as-is;
+ * the "Background opacity" setting still draws its own panel.) */
+html, body.calendarium-bg-theme-default {
+    background: transparent !important;
+}
+
+html, body {
+    min-height: 0 !important;
+    overflow-x: hidden;
+}
+
+/* Scroll if the widget is smaller than the content, without a visible bar. */
+html { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+
+/* Firefox-only background styles have nothing to read here. */
+body.calendarium-bg-firefox-theme { background: transparent !important; }
+
+/* Anchor content to the top of the widget instead of centering it in the tab. */
+body {
+    place-items: start stretch !important;
+}
+.calendarium-container {
+    width: 100% !important;
+    padding: 6px 8px 8px 8px !important;
+}

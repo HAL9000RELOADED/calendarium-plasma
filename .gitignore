@@ -1,0 +1,3 @@
+# Generated from the Calendarium .xpi by tools/import-xpi.sh (third-party code, not redistributed)
+package/contents/web/
+dist/
