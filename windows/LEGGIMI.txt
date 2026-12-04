@@ -1,0 +1,56 @@
+Calendarium per Windows
+=======================
+
+Widget da desktop: l'estensione Firefox Calendarium (non modificata) dentro
+una finestra WebView2. Nessuna installazione, nessun diritto di admin.
+
+Requisiti
+  - Windows 10/11 (.NET Framework 4.8 e WebView2 Runtime sono già presenti;
+    se manca WebView2 il programma lo dice e apre la pagina di download)
+
+Uso
+  1. Copia la cartella Calendarium-win dove vuoi (es. %LOCALAPPDATA%\Programs\Calendarium)
+  2. Avvia Calendarium.exe: il widget compare in alto a destra, l'icona nella tray
+  3. Clic destro sull'icona nella tray:
+       Impostazioni…           pagina impostazioni dell'estensione
+                               (Wikipedia e meteo: attivali qui, poi imposta
+                                posizione/città in "Posizione")
+       Sposta / ridimensiona   mostra la cornice: trascina, ridimensiona,
+                               poi "Blocca posizione"
+       Altezza automatica      l'altezza segue il contenuto
+       Opacità finestra        trasparenza dell'intera finestra
+       Aggancia al desktop     (default sì) il widget resta con Win+D; se con
+                               sfondo a presentazione o Win11 24H2 sparisce
+                               dietro le icone, toglilo
+       Posizione automatica    (default sì) vedi sotto
+       Rileva posizione ora    rileva subito, anche sopra una città scelta a mano
+       Avvia con Windows       voce in HKCU\...\Run (solo il tuo utente)
+       Ricarica / Apri cartella log / Esci
+
+Posizione automatica (alba/tramonto, luna, meteo)
+  - All'avvio, ogni 3 ore e dopo un cambio di rete, come fanno le app di mappe:
+      1. servizio di localizzazione di Windows (Wi-Fi/GPS, preciso): serve
+         Impostazioni › Privacy e sicurezza › Posizione attivo, compreso
+         "Consenti alle app desktop di accedere alla posizione";
+      2. altrimenti IP pubblico (ipinfo.io, poi ipwho.is, poi geojs.io): solo
+         la città, e con rete aziendale/VPN è dove esce la rete aziendale.
+  - Coordinate arrotondate a ~1 km, scritte nelle impostazioni dell'estensione
+    (Posizione manuale + latitudine/longitudine); un fumetto dalla tray dice
+    la fonte.
+  - Se scegli tu una città in Impostazioni, resta quella: la posizione
+    automatica si spegne da sola (riattivala dal menu se vuoi).
+
+Internet (Wikipedia e meteo)
+  - Solo api.wikimedia.org e api.open-meteo.com, solo HTTPS, solo GET.
+  - Le richieste le fa Calendarium.exe con il proxy di sistema (Opzioni
+    Internet, anche PAC/WPAD) e le credenziali Windows per i proxy aziendali.
+  - Offline: restano i dati in cache, si riprova al refresh successivo (60 s).
+  - Errori di rete: %LOCALAPPDATA%\Calendarium\calendarium.log
+
+Dati
+  %LOCALAPPDATA%\Calendarium\window.ini      posizione/dimensione/opacità
+  %LOCALAPPDATA%\Calendarium\WebView2\       impostazioni e cache dell'estensione
+  Disinstallare: togli "Avvia con Windows", esci, cancella le due cartelle.
+
+Debug
+  set CALENDARIUM_DEVTOOLS=1 prima di avviare: tasto destro → Ispeziona.

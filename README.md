@@ -73,3 +73,36 @@ Non portate perché legate al browser o a `Intl` (assente nel motore JS di QML):
 casella di ricerca, sfondi/immagini, sincronizzazione Firefox, import/export,
 città aggiuntive con fuso orario. Lo sfondo del widget si sceglie con le
 opzioni standard di Plasma.
+
+## Windows (widget desktop, `windows/`)
+
+Su Windows gira l'estensione **non modificata** (`newtab.html` come widget,
+`options.html` come impostazioni) dentro due finestre WebView2 di un piccolo
+host C# (`Calendarium.exe`, .NET Framework 4.8: nessun runtime da installare,
+nessun diritto di admin).
+
+- `windows/web-host/host-shim.js`: iniettato prima degli script della pagina,
+  sostituisce `browser.*` — `storage.local` su localStorage del profilo
+  WebView2, `i18n` dai `_locales` della lingua di Windows, permessi sempre
+  concessi (il consenso è attivare Wikipedia/meteo nelle impostazioni).
+  Le scritture delle cache `wiki:`/`weather:` non generano `onChanged`
+  (altrimenti newtab.js si ricarica e riscarica i feed in loop).
+- `windows/src/NetBridge.cs`: le `fetch()` verso `api.wikimedia.org` e
+  `api.open-meteo.com` passano dall'host (HttpClient: proxy di sistema con
+  PAC e credenziali Windows, niente CORS, solo HTTPS/GET, allowlist anche
+  sui redirect, timeout 20 s, max 8 MB, cache in memoria 30 min).
+- Posizione automatica (`windows/src/Location.cs`): servizio di
+  localizzazione di Windows, altrimenti IP pubblico (ipinfo.io → ipwho.is →
+  geojs.io, host raggiungibili solo dall'exe, non dalla pagina); scritta nelle
+  impostazioni dell'estensione tramite lo shim, che non sovrascrive mai una
+  posizione scelta a mano.
+- Finestra senza bordi agganciata al desktop (owner `Progman`, sempre in
+  fondo, resta con Win+D); dalla tray: impostazioni, sposta/ridimensiona,
+  altezza automatica, opacità, avvio con Windows (HKCU Run), log.
+
+```bash
+tools/build-windows.sh          # dist/Calendarium-win/ + dist/Calendarium-win-<ver>.zip
+tools/test-windows-shim.py      # prova shim + pagine + API reali in Firefox headless
+```
+
+Istruzioni d'uso per Windows: `windows/LEGGIMI.txt` (copiato nel pacchetto).
