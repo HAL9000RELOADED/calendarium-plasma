@@ -1,3 +1,6 @@
 # Generated from the Calendarium .xpi by tools/import-xpi.py (third-party code, not redistributed)
 package/contents/code/gen/
 dist/
+windows/src/bin/
+windows/src/obj/
+windows/src/icon.ico
