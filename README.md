@@ -57,7 +57,8 @@ Dopo un aggiornamento plasmashell continua a usare il QML già caricato:
 
 La posizione predefinita è Budapest (come nell'estensione): in
 *Configura → Posizione e meteo* cerca la tua città o inserisci le coordinate.
-Meteo e Wikipedia sono disattivati per impostazione predefinita.
+Meteo e Wikipedia sono disattivati per impostazione predefinita (nel widget
+Windows il meteo è invece attivo, vedi sotto).
 
 ## Sviluppo
 
@@ -84,7 +85,9 @@ nessun diritto di admin).
 - `windows/web-host/host-shim.js`: iniettato prima degli script della pagina,
   sostituisce `browser.*` — `storage.local` su localStorage del profilo
   WebView2, `i18n` dai `_locales` della lingua di Windows, permessi sempre
-  concessi (il consenso è attivare Wikipedia/meteo nelle impostazioni).
+  concessi (il consenso è attivare Wikipedia nelle impostazioni). Il meteo è
+  attivo di default: lo shim imposta `show-weather` se non è mai stato scelto,
+  quindi senza posizione di Windows l'IP viene usato già al primo avvio.
   Le scritture delle cache `wiki:`/`weather:` non generano `onChanged`
   (altrimenti newtab.js si ricarica e riscarica i feed in loop).
 - `windows/src/NetBridge.cs`: le `fetch()` verso `api.wikimedia.org` e
