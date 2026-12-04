@@ -11,8 +11,9 @@ namespace Calendarium
     /// Automatic location for sun/moon times and weather, like a map app:
     /// 1. Windows location service (Wi-Fi/GPS; needs Settings > Privacy >
     ///    Location on, including "let desktop apps access your location"),
-    /// 2. otherwise the public IP (only city-level, and behind a corporate
-    ///    network/VPN it is where the company's Internet exit is).
+    /// 2. otherwise, only while the weather is switched on, the public IP (only
+    ///    city-level, and behind a corporate network/VPN it is where the
+    ///    company's Internet exit is).
     /// Coordinates are rounded to 2 decimals (~1 km).
     /// </summary>
     internal static class Location
@@ -34,13 +35,19 @@ namespace Calendarium
             "https://get.geojs.io/v1/ip/geo.json",
         };
 
-        /// <summary>Call from a worker thread. Null if nothing worked.</summary>
-        public static async Task<Fix> DetectAsync()
+        /// <summary>Call from a worker thread. Null if nothing worked.
+        /// <paramref name="allowIp"/> is asked before every IP service.</summary>
+        public static async Task<Fix> DetectAsync(Func<bool> allowIp)
         {
             var fix = FromWindows();
             if (fix != null) return fix;
             foreach (var url in IpServices)
             {
+                if (!allowIp())
+                {
+                    Log.Write("location: weather off, public IP not sent");
+                    return null;
+                }
                 fix = await FromIpAsync(url).ConfigureAwait(false);
                 if (fix != null) return fix;
             }
