@@ -78,6 +78,9 @@ namespace Calendarium
         private readonly System.Windows.Forms.Timer _netDebounce = new System.Windows.Forms.Timer { Interval = 60 * 1000 };
         private readonly SynchronizationContext _ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
         private bool _locating, _locatedOnce;
+        // "show-weather" as reported by the pages; off until they say otherwise.
+        private volatile bool _weatherOn;
+        private bool _redetect;   // weather switched on while a detection was running
         private readonly Dictionary<long, KeyValuePair<Location.Fix, bool>> _locPending = new Dictionary<long, KeyValuePair<Location.Fix, bool>>();
         private long _locSeq;
         private readonly NotifyIcon _tray;
@@ -191,12 +194,15 @@ namespace Calendarium
             _locating = true;
             try
             {
-                var fix = await Task.Run(() => Location.DetectAsync());
+                var fix = await Task.Run(() => Location.DetectAsync(() => _weatherOn));
                 if (_exiting) return;
                 if (fix == null)
                 {
                     if (force) Balloon("Posizione non rilevata",
-                        "Né la posizione di Windows né quella da IP sono disponibili. Dettagli nel log.", ToolTipIcon.Warning);
+                        _weatherOn
+                            ? "Né la posizione di Windows né quella da IP sono disponibili. Dettagli nel log."
+                            : "La posizione di Windows non è disponibile. Quella da IP si usa solo con il meteo attivo.",
+                        ToolTipIcon.Warning);
                     return;
                 }
                 long id = ++_locSeq;
@@ -210,7 +216,15 @@ namespace Calendarium
                 });
             }
             catch (Exception ex) { Log.Write("location: " + ex.Message); }
-            finally { _locating = false; }
+            finally
+            {
+                _locating = false;
+                if (_redetect)
+                {
+                    _redetect = false;
+                    if (_weatherOn) _ui.Post(_ => DetectLocation(false), null);
+                }
+            }
         }
 
         private void OnLocationResult(Dictionary<string, object> m)
@@ -340,6 +354,18 @@ namespace Calendarium
                 case "contentHeight":
                     if (from == _widget.View && m.TryGetValue("px", out var px))
                         _widget.OnContentHeight(Convert.ToInt32(px));
+                    break;
+                case "weather":
+                    bool on = m.TryGetValue("enabled", out var en) && en is bool enb && enb;
+                    bool turnedOn = on && !_weatherOn;
+                    if (on != _weatherOn) Log.Write("weather: " + (on ? "on" : "off"));
+                    _weatherOn = on;
+                    // Before the page is ready, PageReady does the detection.
+                    if (turnedOn && _locatedOnce)
+                    {
+                        if (_locating) _redetect = true;
+                        else DetectLocation(false);
+                    }
                     break;
                 case "locationResult":
                     if (from == _widget.View) OnLocationResult(m);

@@ -92,8 +92,9 @@ nessun diritto di admin).
   PAC e credenziali Windows, niente CORS, solo HTTPS/GET, allowlist anche
   sui redirect, timeout 20 s, max 8 MB, cache in memoria 30 min).
 - Posizione automatica (`windows/src/Location.cs`): servizio di
-  localizzazione di Windows, altrimenti IP pubblico (ipinfo.io → ipwho.is →
-  geojs.io, host raggiungibili solo dall'exe, non dalla pagina); scritta nelle
+  localizzazione di Windows, altrimenti, solo a meteo attivo, IP pubblico
+  (ipinfo.io → ipwho.is → geojs.io, host raggiungibili solo dall'exe, non
+  dalla pagina; lo shim comunica all'exe lo stato di `show-weather`); scritta nelle
   impostazioni dell'estensione tramite lo shim, che non sovrascrive mai una
   posizione scelta a mano.
 - Finestra senza bordi agganciata al desktop (owner `Progman`, sempre in

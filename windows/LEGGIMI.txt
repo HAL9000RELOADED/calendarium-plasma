@@ -32,7 +32,8 @@ Posizione automatica (alba/tramonto, luna, meteo)
       1. servizio di localizzazione di Windows (Wi-Fi/GPS, preciso): serve
          Impostazioni › Privacy e sicurezza › Posizione attivo, compreso
          "Consenti alle app desktop di accedere alla posizione";
-      2. altrimenti IP pubblico (ipinfo.io, poi ipwho.is, poi geojs.io): solo
+      2. altrimenti, SOLO SE IL METEO E' ATTIVO, IP pubblico (ipinfo.io, poi
+         ipwho.is, poi geojs.io; a meteo spento l'IP non viene inviato): solo
          la città, e con rete aziendale/VPN è dove esce la rete aziendale.
   - Coordinate arrotondate a ~1 km, scritte nelle impostazioni dell'estensione
     (Posizione manuale + latitudine/longitudine); un fumetto dalla tray dice
@@ -41,7 +42,8 @@ Posizione automatica (alba/tramonto, luna, meteo)
     automatica si spegne da sola (riattivala dal menu se vuoi).
 
 Internet (Wikipedia e meteo)
-  - Solo api.wikimedia.org e api.open-meteo.com, solo HTTPS, solo GET.
+  - Solo HTTPS, solo GET: api.wikimedia.org e api.open-meteo.com; con il
+    meteo attivo anche i servizi di posizione da IP citati sopra.
   - Le richieste le fa Calendarium.exe con il proxy di sistema (Opzioni
     Internet, anche PAC/WPAD) e le credenziali Windows per i proxy aziendali.
   - Offline: restano i dati in cache, si riprova al refresh successivo (60 s).

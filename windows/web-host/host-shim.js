@@ -114,6 +114,13 @@
         if (!Object.keys(changes).length) return;
         fireChanged(changes);
         post({ type: "storageChanged", changes });
+        if ("show-weather" in changes) reportWeather();
+    }
+
+    // The host sends the public IP to a geolocation service only while the
+    // weather is switched on: tell it the current state of that switch.
+    function reportWeather() {
+        post({ type: "weather", enabled: readKey("show-weather") === true });
     }
 
     const local = {
@@ -322,6 +329,7 @@
 
     // ── page chrome for the desktop widget ──────────────────────────────
     if (HOST.page === "widget") {
+        reportWeather();
         const css = `
             #cal-search-form { display: none !important; }
             html, body { overflow: hidden !important; }
