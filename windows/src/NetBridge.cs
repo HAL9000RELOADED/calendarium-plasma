@@ -70,7 +70,9 @@ namespace Calendarium
             {
                 Proxy = proxy,
                 UseProxy = true,
-                AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+                // gzip only: Open-Meteo answers "deflate" with a zlib header, which
+                // .NET Framework's DeflateStream cannot read (InvalidDataException).
+                AutomaticDecompression = DecompressionMethods.GZip,
                 AllowAutoRedirect = false,   // followed by hand, see GetAsync
                 UseCookies = false,
             };
