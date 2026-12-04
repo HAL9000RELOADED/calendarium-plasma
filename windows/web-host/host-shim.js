@@ -9,8 +9,9 @@
  *   storage.local  -> localStorage (WebView2 profile in %LOCALAPPDATA%),
  *                     changes relayed through the host to the other window
  *   i18n           -> _locales/<Windows UI language>/messages.json (embedded)
- *   permissions    -> always granted: the user turns Wikipedia/weather on
- *                     in the settings window, that is the consent
+ *   permissions    -> always granted: the user turns Wikipedia on in the
+ *                     settings window, that is the consent; the weather is on
+ *                     by default here and can be turned off there
  *   fetch          -> requests to the Wikipedia/Open-Meteo APIs go through
  *                     the host (HttpClient: system proxy, no CORS); every
  *                     other request (the extension's own files) is local
@@ -39,6 +40,12 @@
         const raw = localStorage.getItem(PREFIX + k);
         if (raw === null) return undefined;
         try { return JSON.parse(raw); } catch (_e) { return undefined; }
+    }
+
+    // Widget default: weather on (the extension's own default is off). Written
+    // only while the setting was never set, so a user's "off" stays off.
+    if (localStorage.getItem(PREFIX + "show-weather") === null) {
+        localStorage.setItem(PREFIX + "show-weather", "true");
     }
 
     function allKeys() {
