@@ -15,7 +15,11 @@ OUT="$HERE/dist/Calendarium-win"
 
 XPI="${1:-}"
 if [[ -z "$XPI" ]]; then
-    XPI="$(ls ~/.mozilla/firefox/*/extensions/calendarium@kami911.firefox.xpi 2>/dev/null | head -1 || true)"
+    # classic profile location, then the XDG one used by newer Firefox builds (e.g. Fedora 44)
+    for f in ~/.mozilla/firefox/*/extensions/calendarium@kami911.firefox.xpi \
+             "${XDG_CONFIG_HOME:-$HOME/.config}"/mozilla/firefox/*/extensions/calendarium@kami911.firefox.xpi; do
+        [[ -f "$f" ]] && { XPI="$f"; break; }
+    done
 fi
 [[ -f "$XPI" ]] || { echo "Calendarium .xpi not found; pass its path as argument." >&2; exit 1; }
 
