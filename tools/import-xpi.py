@@ -21,7 +21,10 @@ GEN = os.path.join(HERE, "package", "contents", "code", "gen")
 def find_xpi():
     if len(sys.argv) > 1:
         return sys.argv[1]
-    hits = glob.glob(os.path.expanduser("~/.mozilla/firefox/*/extensions/calendarium@kami911.firefox.xpi"))
+    # classic profile location, then the XDG one used by newer Firefox builds (e.g. Fedora 44)
+    config = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    hits = [hit for base in (os.path.expanduser("~/.mozilla"), os.path.join(config, "mozilla"))
+            for hit in glob.glob(os.path.join(base, "firefox/*/extensions/calendarium@kami911.firefox.xpi"))]
     if not hits:
         sys.exit("Calendarium .xpi not found; pass its path as argument.")
     return hits[0]
