@@ -33,7 +33,7 @@ licenza non dichiarata): `code/gen/` va generato con lo script di import.
 
 ## Requisiti
 
-- KDE Plasma 6 (testato su 6.3.6, Debian 13)
+- KDE Plasma 6 (testato su 6.3.6, Debian 13, e su 6.8.4, Fedora 44)
 - `python3`, `zip`
 - il file `.xpi` di Calendarium (installato in Firefox o scaricato da AMO)
 
